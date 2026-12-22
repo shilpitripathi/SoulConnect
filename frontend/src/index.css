@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* SoulConnect public homepage design system */
+  --color-sc-sage: #a8b9a0;
+  --color-sc-sage-deep: #8fa386;
+  --color-sc-ivory: #f5f0e8;
+  --color-sc-white: #ffffff;
+  --color-sc-blue: #c5d9e8;
+  --color-sc-charcoal: #303a34;
+  --color-sc-charcoal-soft: #4e5a52;
+  --color-sc-charcoal-muted: #66736b;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f5f0e8;
+  color: #303a34;
+}
+
+/* Subtle calm scrollbar for message & history panes */
+.soft-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(133, 122, 110, 0.28);
+  border-radius: 9999px;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(133, 122, 110, 0.45);
+}
+
+/* Existing chat typing indicator */
+@keyframes gentle-pulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+.typing-dot {
+  animation: gentle-pulse 1.5s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Homepage calm entrance animations */
+@keyframes sc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sc-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sc-logo-enter {
+  animation: sc-fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sc-hero-reveal {
+  animation: sc-rise-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sc-hero-delay-1 {
+  animation-delay: 120ms;
+}
+
+.sc-hero-delay-2 {
+  animation-delay: 240ms;
+}
+
+.sc-hero-delay-3 {
+  animation-delay: 360ms;
+}
+
+.sc-hero-delay-4 {
+  animation-delay: 480ms;
+}
+
+/* Gentle cinematic hero ken-burns breath */
+@keyframes sc-hero-zoom {
+  0%, 100% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.sc-hero-photo {
+  animation: sc-hero-zoom 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll-triggered reveal transitions */
+.sc-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.sc-reveal-delay-1 {
+  transition-delay: 100ms;
+}
+
+.sc-reveal-delay-2 {
+  transition-delay: 200ms;
+}
+
+.sc-reveal-delay-3 {
+  transition-delay: 300ms;
+}
+
+/* Respect reduced motion preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sc-logo-enter,
+  .sc-hero-reveal,
+  .sc-hero-photo,
+  .typing-dot {
+    animation: none !important;
+  }
+
+  .sc-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .sc-motion-safe-hover {
+    transition: none !important;
+  }
+}

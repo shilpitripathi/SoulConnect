@@ -1,0 +1,79 @@
+[
+  {
+    "entry_id": "wp-001",
+    "domain": "world_philosophy",
+    "topic": "Stoicism",
+    "subtopic": "Distinguishing what is within our influence",
+    "content_type": "original_teaching",
+    "original_source": "Enchiridion (Handbook)",
+    "author": "Epictetus (recorded by Arrian, c. 2nd century CE)",
+    "reference": "Section 1",
+    "translation_or_edition": "Paraphrased concept summary from public-domain classical source (no modern translation quoted)",
+    "teaching": "Separating our own choices, attitudes, and actions from external events and other people's reactions that are outside our direct control.",
+    "simple_explanation": "A huge amount of exhaustion comes from trying to guarantee how other people will react or how events will unfold. Sorting out what actually belongs to you—and what does not—can bring quiet clarity.",
+    "practical_relevance": "Often helpful during family tension, workplace uncertainty, waiting on decisions, or ruminating about someone else's opinion.",
+    "limitations_or_alternatives": "Stoic philosophy, not psychological treatment. It must never justify tolerating injustice, neglect, or abuse; setting boundaries or leaving harmful situations is itself within one's influence.",
+    "reliability": "classical_primary_text",
+    "verification_status": "verified_concept_paraphrase",
+    "license_note": "Public-domain classical work; original SoulConnect paraphrase.",
+    "retrieval_themes": [
+      "trying to control how other people react or think",
+      "stressed about uncertainty outside my control",
+      "exhausted trying to fix someone else's behavior",
+      "separating what I can influence from what I cannot",
+      "stoicism resilience control acceptance",
+      "fear of judgment and worrying what others think of me",
+      "afraid of being judged when expressing feelings"
+    ]
+  },
+  {
+    "entry_id": "wp-002",
+    "domain": "world_philosophy",
+    "topic": "Compassion",
+    "subtopic": "Goodwill toward oneself and others",
+    "content_type": "original_teaching",
+    "original_source": "Early Buddhist tradition (Pali Canon, Metta teachings)",
+    "author": "Early Buddhist monastic tradition",
+    "reference": "Karaniya Metta Sutta (general theme of cultivating goodwill)",
+    "translation_or_edition": "Paraphrased concept summary (no copyrighted translation quoted)",
+    "teaching": "Cultivating steady, non-hostile goodwill (metta)—including basic kindness toward oneself during moments of inadequacy or mistake.",
+    "simple_explanation": "Many people offer far more patience to a friend who slips up than they ever allow themselves. Meeting your own imperfections with honesty plus kindness makes growth easier than harsh shame.",
+    "practical_relevance": "Useful when someone is stuck in relentless self-blame, embarrassment, or guilt after a human mistake.",
+    "limitations_or_alternatives": "Contemplative tradition rather than clinical intervention. Self-kindness does not mean excusing real harm done to others or avoiding honest accountability.",
+    "reliability": "classical_primary_text",
+    "verification_status": "verified_concept_paraphrase",
+    "license_note": "Public-domain classical source; original SoulConnect paraphrase.",
+    "retrieval_themes": [
+      "being brutally hard on myself after a mistake",
+      "shame and feeling like an awful person",
+      "easier to forgive others than to forgive myself",
+      "learning patience and kindness toward myself",
+      "compassion goodwill self-blame guilt"
+    ]
+  },
+  {
+    "entry_id": "wp-003",
+    "domain": "world_philosophy",
+    "topic": "Meaning and purpose",
+    "subtopic": "Choosing personal values in uncertain chapters",
+    "content_type": "scholarly_interpretation",
+    "original_source": "Existential / logotherapy philosophical tradition (associated with Viktor Frankl)",
+    "author": "Viktor E. Frankl (concept summary only)",
+    "reference": "Man's Search for Meaning (1946) — general thematic concept",
+    "translation_or_edition": "Original conceptual paraphrase only; copyrighted book is NOT quoted",
+    "teaching": "Exploring personal values and what matters most to you even when circumstances feel limited or uncertain.",
+    "simple_explanation": "Purpose rarely arrives as one grand answer. Often it shows up quietly in small commitments—who you want to care for, what honesty looks like today, or what feels worth your energy.",
+    "practical_relevance": "May help someone feeling adrift, burnt out, or wondering what gives everyday life direction when big goals feel distant.",
+    "limitations_or_alternatives": "Philosophical perspective, not a universally proven cure. Never tell someone in pain that their suffering happened 'for a reason' or pressure them to find meaning before they are ready.",
+    "reliability": "secondary_philosophy",
+    "verification_status": "needs_scholar_review",
+    "license_note": "No copyrighted text reproduced; high-level thematic paraphrase only.",
+    "retrieval_themes": [
+      "feeling lost without direction or purpose in life",
+      "wondering what actually matters to me anymore",
+      "feeling stuck in a routine with no meaning",
+      "rebuilding values after a hard chapter",
+      "meaning purpose existential direction"
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "entry_id": "psy-001",
+    "domain": "psychology",
+    "topic": "Cognitive biases",
+    "subtopic": "All-or-nothing thinking and overgeneralization",
+    "content_type": "psychological_research",
+    "original_source": "Cognitive model of emotional distress (Beck, 1967 / Cognitive Behavioral Therapy literature)",
+    "author": "Aaron T. Beck and cognitive psychology research",
+    "reference": "Cognitive distortions framework (general concept)",
+    "translation_or_edition": "Original plain-language educational summary (no copyrighted manual quoted)",
+    "teaching": "Noticing how stressed minds often slide into extremes—turning one tough moment into 'everything always goes wrong' or 'I am a total failure.'",
+    "simple_explanation": "When we are tired or hurt, our brain takes shortcuts and paints in pure black and white. Pausing to ask whether the situation is actually all-or-nothing can restore a fairer, more realistic view.",
+    "practical_relevance": "Helpful when someone notices harsh sweeping generalizations about themselves, a career setback, or one awkward interaction.",
+    "limitations_or_alternatives": "Educational summary only—NOT therapy, diagnosis, or clinical CBT treatment. Some fears reflect genuine ongoing risks rather than cognitive distortion.",
+    "reliability": "peer_reviewed_psychology",
+    "verification_status": "verified_concept_paraphrase",
+    "license_note": "Original educational summary of established public psychological concepts.",
+    "retrieval_themes": [
+      "one mistake made me feel like a complete failure",
+      "thinking in extremes everything always goes wrong",
+      "assuming the worst possible outcome automatically",
+      "harsh internal generalizations about myself",
+      "cognitive bias all or nothing perspective"
+    ]
+  },
+  {
+    "entry_id": "psy-002",
+    "domain": "psychology",
+    "topic": "Attachment patterns",
+    "subtopic": "Closeness, fear of abandonment, and withdrawal",
+    "content_type": "psychological_research",
+    "original_source": "Attachment theory (Bowlby, 1969; Ainsworth et al., 1978)",
+    "author": "John Bowlby and Mary Ainsworth",
+    "reference": "Foundational attachment theory concepts",
+    "translation_or_edition": "Original plain-language educational summary (no copyrighted text quoted)",
+    "teaching": "Understanding how earlier relational experiences can shape habits around seeking reassurance, fearing rejection, or pulling away when things feel tense.",
+    "simple_explanation": "People often protect themselves differently in relationships—some move closer for reassurance while others shut down or pull back for safety. Seeing these as learned protective habits can invite curiosity instead of blame.",
+    "practical_relevance": "Useful when someone explores repeating relationship dynamics, shutting down during arguments, or feeling unusually anxious about distance.",
+    "limitations_or_alternatives": "Tendencies exist on a continuum and can change over time; they are NOT fixed personality boxes, clinical diagnoses, or reasons to excuse harmful behavior.",
+    "reliability": "peer_reviewed_psychology",
+    "verification_status": "verified_concept_paraphrase",
+    "license_note": "Original educational summary of established psychological theory.",
+    "retrieval_themes": [
+      "shutting down or pulling away during arguments",
+      "afraid people I care about will leave me",
+      "repeating the same relationship conflict pattern",
+      "needing constant reassurance or avoiding closeness",
+      "attachment pattern relational safety distance"
+    ]
+  },
+  {
+    "entry_id": "psy-003",
+    "domain": "psychology",
+    "topic": "Relationships and boundaries",
+    "subtopic": "Emotional regulation and clear personal limits",
+    "content_type": "psychological_research",
+    "original_source": "Research on interpersonal boundaries and emotional regulation (e.g., Gross, 1998 process model; clinical communication literature)",
+    "author": "James J. Gross and interpersonal communication research",
+    "reference": "Emotion regulation and assertive boundary concepts",
+    "translation_or_edition": "Original plain-language educational summary (no copyrighted manual quoted)",
+    "teaching": "Naming personal limits calmly and clearly protects energy and lowers resentment far better than saying yes until you burn out or explode.",
+    "simple_explanation": "Boundaries are not punishments or walls—they are honest statements about what you can sustainably give. Saying no kindly is often more respectful to both people than building quiet resentment.",
+    "practical_relevance": "Helpful when someone asks for perspective on people-pleasing, family guilt, work overload, or recurring burnout from saying yes.",
+    "limitations_or_alternatives": "Educational reflection, not clinical therapy. In unsafe, coercive, or abusive dynamics, verbal boundaries alone are not enough—prioritize safety and outside support.",
+    "reliability": "peer_reviewed_psychology",
+    "verification_status": "verified_concept_paraphrase",
+    "license_note": "Original educational summary of psychological concepts.",
+    "retrieval_themes": [
+      "people pleasing and struggling to say no",
+      "feeling guilty whenever I set a limit",
+      "resentment building up because I overextend myself",
+      "work overload family expectations burning out",
+      "boundaries emotional regulation assertive limits"
+    ]
+  }
+]
