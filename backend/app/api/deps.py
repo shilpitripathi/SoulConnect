@@ -15,8 +15,10 @@ from app.core.auth import (
 from app.core.config import get_settings
 from app.db.session import get_session_local
 from app.knowledge import KnowledgeRetriever, get_default_retriever
+from app.models.auth_session import AuthSession
 from app.models.user import User
 from app.schemas.user import UserCreate
+from app.services.auth_service import InvalidAuthSessionError, resolve_auth_session
 from app.services.exceptions import ConflictError
 from app.services.user_service import (
     create_user,
@@ -102,11 +104,44 @@ def get_current_user(
     return user
 
 
+def get_auth_session(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> AuthSession:
+    """Validate an `Authorization: Bearer <token>` email/password session.
+
+    Always fails closed with 401 when missing, malformed, revoked, expired,
+    or attached to an inactive user.
+    """
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required. Please log in.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    try:
+        return resolve_auth_session(db, credentials.credentials)
+    except InvalidAuthSessionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(exc),
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from exc
+
+
+def get_authenticated_user(
+    auth_session: AuthSession = Depends(get_auth_session),
+) -> User:
+    """Resolve the authenticated User from a validated AuthSession."""
+    return auth_session.user
+
+
 def get_dev_user(db: Session = Depends(get_db)) -> User:
     """Return a temporary local development user (NEVER enabled in production).
 
-    This dependency exists solely for local development until Firebase Auth
-    is implemented, at which point routes should switch to `get_current_user`.
+    Kept strictly for local development on non-migrated endpoints (memories)
+    until they switch to authenticated access.
     """
     settings = get_settings()
     if settings.app_env.lower() not in ALLOWED_DEV_ENVS:

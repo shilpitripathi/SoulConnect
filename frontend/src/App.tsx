@@ -1,18 +1,23 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { AuthPage } from "./components/AuthPage";
 import { ChatView } from "./components/ChatView";
 import { HomePage } from "./components/HomePage";
 import { Sidebar } from "./components/Sidebar";
 import { WelcomeScreen } from "./components/WelcomeScreen";
 import {
   ApiError,
+  clearAuthSession,
   createConversation,
   deleteConversation,
   getConversation,
+  getCurrentUser,
+  hasStoredAuthSession,
   listConversations,
+  logout,
   sendMessage,
 } from "./lib/api";
-import type { Conversation, Message } from "./types/chat";
+import type { AuthUser, Conversation, Message } from "./types/chat";
 
 const MOCK_PREFIX = "[MOCK AI - DEVELOPMENT ONLY]";
 
@@ -23,9 +28,15 @@ function extractErrorMessage(error: unknown, fallback: string): string {
 }
 
 export function App() {
-  const [view, setView] = useState<"home" | "chat">("home");
+  const [view, setView] = useState<"home" | "auth" | "chat">("home");
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(() =>
+    hasStoredAuthSession(),
+  );
+
   const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [isLoadingList, setIsLoadingList] = useState(true);
+  const [isLoadingList, setIsLoadingList] = useState(false);
   const [listError, setListError] = useState<string | null>(null);
 
   const [activeConversation, setActiveConversation] =
@@ -43,6 +54,26 @@ export function App() {
   const [actionError, setActionError] = useState<string | null>(null);
   const [isSidebarOpenMobile, setIsSidebarOpenMobile] = useState(false);
 
+  const resetChatState = useCallback(() => {
+    setConversations([]);
+    setActiveConversation(null);
+    setMessages([]);
+    setDraft("");
+    setPendingUserText(null);
+    setActionError(null);
+    setListError(null);
+    setIsMockActive(false);
+    setIsSidebarOpenMobile(false);
+  }, []);
+
+  const handleUnauthorized = useCallback(() => {
+    clearAuthSession();
+    setAuthUser(null);
+    resetChatState();
+    setAuthNotice("Your session expired. Please sign in again.");
+    setView("auth");
+  }, [resetChatState]);
+
   const refreshConversations = useCallback(async () => {
     setIsLoadingList(true);
     setListError(null);
@@ -50,6 +81,10 @@ export function App() {
       const page = await listConversations(50, 0);
       setConversations(page.items);
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        handleUnauthorized();
+        return;
+      }
       setListError(
         extractErrorMessage(
           error,
@@ -59,13 +94,79 @@ export function App() {
     } finally {
       setIsLoadingList(false);
     }
+  }, [handleUnauthorized]);
+
+  // Restore existing authenticated session silently across page refreshes.
+  useEffect(() => {
+    if (!hasStoredAuthSession()) {
+      setIsCheckingAuth(false);
+      return;
+    }
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const user = await getCurrentUser();
+        if (cancelled) return;
+        setAuthUser(user);
+        const page = await listConversations(50, 0);
+        if (!cancelled) {
+          setConversations(page.items);
+        }
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          clearAuthSession();
+        }
+      } finally {
+        if (!cancelled) {
+          setIsCheckingAuth(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  useEffect(() => {
+  function handleOpenFromHome() {
+    if (authUser) {
+      setAuthNotice(null);
+      setView("chat");
+      void refreshConversations();
+      return;
+    }
+    setAuthNotice(null);
+    setView("auth");
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function handleAuthenticated(user: AuthUser) {
+    setAuthUser(user);
+    setAuthNotice(null);
+    resetChatState();
+    setView("chat");
     void refreshConversations();
-  }, [refreshConversations]);
+  }
+
+  async function handleLogout() {
+    try {
+      await logout();
+    } catch {
+      // Token is already cleared locally in api.ts finally block.
+    }
+    setAuthUser(null);
+    setAuthNotice(null);
+    resetChatState();
+    setView("home");
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
 
   async function handleStartConversation() {
+    if (!authUser) {
+      setView("auth");
+      return;
+    }
     setView("chat");
     setIsCreating(true);
     setActionError(null);
@@ -81,6 +182,10 @@ export function App() {
       setPendingUserText(null);
       setIsMockActive(false);
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        handleUnauthorized();
+        return;
+      }
       setActionError(
         extractErrorMessage(
           error,
@@ -118,6 +223,10 @@ export function App() {
         ),
       );
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        handleUnauthorized();
+        return;
+      }
       setActionError(
         extractErrorMessage(
           error,
@@ -154,7 +263,6 @@ export function App() {
       setIsMockActive(turn.is_mock_response);
       setPendingUserText(null);
 
-      // Update conversation ordering in sidebar immediately without a full flash.
       const updatedTimestamp = turn.assistant_message.created_at;
       setActiveConversation((prev) =>
         prev && prev.id === conversationId
@@ -173,6 +281,10 @@ export function App() {
         );
       });
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        handleUnauthorized();
+        return;
+      }
       const message = extractErrorMessage(
         error,
         "Your message couldn't be sent. Please try again.",
@@ -180,7 +292,6 @@ export function App() {
       setActionError(message);
       setPendingUserText(null);
 
-      // When upstream AI times out or fails (502/504), backend already saved the user message.
       if (
         error instanceof ApiError &&
         (error.status === 502 || error.status === 504 || error.status === 429)
@@ -215,6 +326,10 @@ export function App() {
         setIsMockActive(false);
       }
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        handleUnauthorized();
+        return;
+      }
       setActionError(
         extractErrorMessage(
           error,
@@ -241,8 +356,18 @@ export function App() {
   if (view === "home") {
     return (
       <HomePage
-        isStarting={isCreating}
-        onBeginConversation={() => void handleStartConversation()}
+        isStarting={isCheckingAuth}
+        onBeginConversation={handleOpenFromHome}
+      />
+    );
+  }
+
+  if (view === "auth" || !authUser) {
+    return (
+      <AuthPage
+        initialNotice={authNotice}
+        onAuthenticated={handleAuthenticated}
+        onBackHome={handleGoHome}
       />
     );
   }
@@ -252,6 +377,7 @@ export function App() {
       <Sidebar
         conversations={conversations}
         activeConversationId={activeConversation?.id ?? null}
+        currentUser={authUser}
         isLoading={isLoadingList}
         loadError={listError}
         isOpenMobile={isSidebarOpenMobile}
@@ -263,6 +389,7 @@ export function App() {
         onDeleteConversation={(id) => void handleDeleteConversation(id)}
         onRetryLoad={() => void refreshConversations()}
         onGoHome={handleGoHome}
+        onLogout={() => void handleLogout()}
       />
 
       {activeConversation ? (

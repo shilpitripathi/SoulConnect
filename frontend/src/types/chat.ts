@@ -54,3 +54,32 @@ export interface ChatTurnResponse {
   ai_provider: string;
   is_mock_response: boolean;
 }
+
+export interface AuthUser {
+  id: string;
+  email: string | null;
+  display_name: string | null;
+  created_at: string;
+}
+
+export interface AuthSessionResponse {
+  access_token: string;
+  token_type: string;
+  expires_at: string;
+  user: AuthUser;
+}
+
+export interface RegisterRequest {
+  email: string;
+  password: string;
+  display_name?: string | null;
+}
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface GoogleAuthRequest {
+  credential: string;
+}

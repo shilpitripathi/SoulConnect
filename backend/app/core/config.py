@@ -23,6 +23,12 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: str = "INFO"
 
+    # Authenticated session lifetime (days)
+    auth_session_ttl_days: int = Field(default=7, ge=1, le=90)
+
+    # Google OAuth Web Client ID (public client ID only; NO client secret needed)
+    google_client_id: str = ""
+
     # CORS (comma-separated origins)
     cors_origins: str = "http://localhost:5173"
 
@@ -43,11 +49,11 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> list[str]:
-        """Parse comma-separated CORS origins into a clean list."""
+        """Parse comma-separated CORS origins and strip trailing slashes."""
         return [
-            origin.strip()
+            origin.strip().rstrip("/")
             for origin in self.cors_origins.split(",")
-            if origin.strip()
+            if origin.strip().rstrip("/")
         ]
 
     @property
@@ -59,6 +65,11 @@ class Settings(BaseSettings):
     def gemini_configured(self) -> bool:
         """Return True when both Gemini API key and model ID are configured."""
         return bool(self.gemini_api_key.strip() and self.gemini_model.strip())
+
+    @property
+    def google_auth_configured(self) -> bool:
+        """Return True when a Google OAuth Web Client ID is configured."""
+        return bool(self.google_client_id.strip())
 
 
 @lru_cache

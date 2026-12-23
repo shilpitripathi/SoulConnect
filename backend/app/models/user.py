@@ -12,6 +12,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 
 if TYPE_CHECKING:
+    from app.models.auth_session import AuthSession
     from app.models.conversation import Conversation
     from app.models.memory import Memory
 
@@ -38,10 +39,22 @@ class User(Base):
         index=True,
         nullable=True,
     )
+    # Google's stable, immutable `sub` account identifier (nullable for non-Google users).
+    google_sub: Mapped[str | None] = mapped_column(
+        String(255),
+        unique=True,
+        index=True,
+        nullable=True,
+    )
     email: Mapped[str | None] = mapped_column(
         String(320),
         unique=True,
         index=True,
+        nullable=True,
+    )
+    # Nullable so existing user records remain valid without destructive migration.
+    password_hash: Mapped[str | None] = mapped_column(
+        String(255),
         nullable=True,
     )
     display_name: Mapped[str | None] = mapped_column(
@@ -79,6 +92,11 @@ class User(Base):
         passive_deletes=True,
     )
     memories: Mapped[list[Memory]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    auth_sessions: Mapped[list[AuthSession]] = relationship(
         back_populates="user",
         cascade="all, delete-orphan",
         passive_deletes=True,

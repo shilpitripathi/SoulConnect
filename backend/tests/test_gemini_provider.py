@@ -28,11 +28,13 @@ from app.ai import (
     SOULCONNECT_SYSTEM_INSTRUCTION,
     get_ai_provider,
 )
-from app.api.deps import get_ai_provider_dep, get_db
+from app.api.deps import get_ai_provider_dep, get_authenticated_user, get_db
 from app.core.config import get_settings
 from app.db.session import check_database_connection, dispose_engine, get_engine
 from app.main import create_app
 from app.models import MessageRole
+from app.schemas import UserCreate
+from app.services import user_service
 
 FAKE_SECRET_KEY = "AIza-SUPER-SECRET-TEST-KEY-DO-NOT-LEAK"
 
@@ -396,7 +398,11 @@ def test_conversation_api_works_with_mocked_gemini_and_maps_errors(
         client=mock_client,
     )
 
+    guest_user = user_service.create_user(
+        db_session, UserCreate(display_name="Gemini Guest")
+    )
     app.dependency_overrides[get_db] = _override_get_db
+    app.dependency_overrides[get_authenticated_user] = lambda: guest_user
     app.dependency_overrides[get_ai_provider_dep] = lambda: gemini_provider
 
     with TestClient(app) as client:

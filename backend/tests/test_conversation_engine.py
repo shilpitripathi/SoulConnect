@@ -21,7 +21,7 @@ from app.ai import (
     build_conversation_context,
 )
 from app.ai.mock_provider import MOCK_PREFIX
-from app.api.deps import get_ai_provider_dep, get_db
+from app.api.deps import get_ai_provider_dep, get_authenticated_user, get_db
 from app.core.config import get_settings
 from app.db.session import check_database_connection, dispose_engine, get_engine
 from app.main import create_app
@@ -219,7 +219,11 @@ def test_mock_provider_and_api_contracts_remain_compatible(
     def _override_get_db() -> Generator[Session, None, None]:
         yield db_session
 
+    guest_user = user_service.create_user(
+        db_session, UserCreate(display_name="Compat Guest")
+    )
     app.dependency_overrides[get_db] = _override_get_db
+    app.dependency_overrides[get_authenticated_user] = lambda: guest_user
     app.dependency_overrides[get_ai_provider_dep] = lambda: MockAIProvider()
 
     with TestClient(app) as client:

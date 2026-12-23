@@ -11,6 +11,13 @@ sqlalchemy>=2.0.36
 psycopg[binary]>=3.2.0
 alembic>=1.14.0
 
+# Password hashing (Argon2id via cryptography)
+cryptography>=44.0.0
+
+# Google Sign-In ID token verification
+google-auth>=2.35.0
+requests>=2.32.0
+
 # AI (Gemini API - official Google Gen AI SDK)
 google-genai>=2.25.0
 

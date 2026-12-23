@@ -1,8 +1,7 @@
 """Version 1 conversation and chat API endpoints.
 
-Uses `get_dev_user` strictly for local development until Firebase Auth is
-implemented. Once Firebase Auth is ready, replace `Depends(get_dev_user)` with
-`Depends(get_current_user)` on these endpoints.
+All endpoints require an authenticated session (`Authorization: Bearer <token>`
+resolved via `get_authenticated_user`) and enforce strict ownership isolation.
 """
 
 import uuid
@@ -19,8 +18,8 @@ from app.ai import (
 )
 from app.api.deps import (
     get_ai_provider_dep,
+    get_authenticated_user,
     get_db,
-    get_dev_user,
     get_knowledge_retriever_dep,
 )
 from app.core.logging import get_logger
@@ -53,7 +52,7 @@ router = APIRouter(prefix="/conversations", tags=["conversations"])
 )
 def create_conversation(
     payload: ConversationCreate,
-    current_user: User = Depends(get_dev_user),
+    current_user: User = Depends(get_authenticated_user),
     db: Session = Depends(get_db),
 ) -> ConversationResponse:
     """Create a conversation owned by the current local-dev user."""
@@ -77,7 +76,7 @@ def create_conversation(
 def list_conversations(
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
-    current_user: User = Depends(get_dev_user),
+    current_user: User = Depends(get_authenticated_user),
     db: Session = Depends(get_db),
 ) -> PaginatedResponse[ConversationResponse]:
     """List the current user's conversations, most recently updated first."""
@@ -109,7 +108,7 @@ def get_conversation_detail(
     conversation_id: uuid.UUID,
     limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
-    current_user: User = Depends(get_dev_user),
+    current_user: User = Depends(get_authenticated_user),
     db: Session = Depends(get_db),
 ) -> ConversationDetailResponse:
     """Return a conversation with its messages ordered chronologically."""
@@ -154,7 +153,7 @@ def get_conversation_detail(
 def send_message(
     conversation_id: uuid.UUID,
     payload: ChatMessageSendRequest,
-    current_user: User = Depends(get_dev_user),
+    current_user: User = Depends(get_authenticated_user),
     db: Session = Depends(get_db),
     ai_provider: AIProvider = Depends(get_ai_provider_dep),
     knowledge_retriever: KnowledgeRetriever = Depends(get_knowledge_retriever_dep),
@@ -226,7 +225,7 @@ def send_message(
 )
 def delete_conversation(
     conversation_id: uuid.UUID,
-    current_user: User = Depends(get_dev_user),
+    current_user: User = Depends(get_authenticated_user),
     db: Session = Depends(get_db),
 ) -> Response:
     """Delete a conversation and all of its messages."""

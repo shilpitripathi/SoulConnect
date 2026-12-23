@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { MessageCircle, Plus, RefreshCw, Trash2, X } from "lucide-react";
+import { LogOut, MessageCircle, Plus, RefreshCw, Trash2, X } from "lucide-react";
 
 import { formatRelativeDate, getConversationLabel } from "../lib/format";
-import type { Conversation } from "../types/chat";
+import type { AuthUser, Conversation } from "../types/chat";
 
 interface SidebarProps {
   conversations: Conversation[];
   activeConversationId: string | null;
+  currentUser: AuthUser | null;
   isLoading: boolean;
   loadError: string | null;
   isOpenMobile: boolean;
@@ -18,11 +19,13 @@ interface SidebarProps {
   onDeleteConversation: (id: string) => void;
   onRetryLoad: () => void;
   onGoHome: () => void;
+  onLogout: () => void;
 }
 
 export function Sidebar({
   conversations,
   activeConversationId,
+  currentUser,
   isLoading,
   loadError,
   isOpenMobile,
@@ -34,6 +37,7 @@ export function Sidebar({
   onDeleteConversation,
   onRetryLoad,
   onGoHome,
+  onLogout,
 }: SidebarProps) {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
@@ -202,9 +206,29 @@ export function Sidebar({
         )}
       </div>
 
-      {/* Quiet footer */}
-      <div className="border-t border-[#E6DED3] px-5 py-3.5 text-[11px] leading-relaxed text-[#7E7368]">
-        Be heard. Be understood. Be yourself.
+      {/* Account & Logout footer */}
+      <div className="border-t border-[#E6DED3] px-4 py-3.5">
+        {currentUser && (
+          <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
+            <span className="truncate text-xs font-medium text-[#4D453E]">
+              {currentUser.display_name || currentUser.email || "Signed in"}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                onCloseMobile();
+                onLogout();
+              }}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-[#6B6259] transition-colors hover:bg-[#E7DFD5] hover:text-[#2E2A26]"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span>Log out</span>
+            </button>
+          </div>
+        )}
+        <p className="px-1 text-[11px] leading-relaxed text-[#7E7368]">
+          Be heard. Be understood. Be yourself.
+        </p>
       </div>
     </aside>
   );

@@ -43,6 +43,12 @@ def get_user_by_firebase_uid(db: Session, firebase_uid: str) -> User | None:
     return db.execute(stmt).scalar_one_or_none()
 
 
+def get_user_by_google_sub(db: Session, google_sub: str) -> User | None:
+    """Return a user by Google's stable `sub` identifier, or None if not found."""
+    stmt = select(User).where(User.google_sub == google_sub)
+    return db.execute(stmt).scalar_one_or_none()
+
+
 def get_user_by_email(db: Session, email: str) -> User | None:
     """Return a user by normalized lowercase email, or None if not found."""
     stmt = select(User).where(User.email == email.strip().lower())
